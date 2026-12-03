@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.cc }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Valgrind
+        run: sudo apt-get update && sudo apt-get install -y valgrind
+
+      - name: Tests avec AddressSanitizer et UBSan
+        run: make CC=${{ matrix.cc }} WERROR=1 test
+
+      - name: Tests sous Valgrind
+        run: make CC=${{ matrix.cc }} WERROR=1 memcheck
+
+      - name: Compilation et démonstration
+        run: |
+          make CC=${{ matrix.cc }} WERROR=1
+          make CC=${{ matrix.cc }} WERROR=1 demo-check
+
+      - name: Les solutions des exercices passent leurs tests
+        run: make CC=${{ matrix.cc }} verify-solutions

@@ -1,0 +1,8 @@
+/build/
+*.o
+*.a
+*.d
+a.out
+.vscode/
+.idea/
+.DS_Store

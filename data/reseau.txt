@@ -1,0 +1,25 @@
+# Réseau de transport FICTIF pour la démonstration.
+# Format : station A ; station B ; durée du trajet en minutes (dans les deux sens).
+# Les lignes vides et celles qui commencent par # sont ignorées.
+#
+# Centrale -> Aéroport montre la différence entre les deux algorithmes :
+#   - par Port           : 2 trajets, 22 min  (le moins de trajets : BFS)
+#   - par Technopole     : 4 trajets, 21 min  (le plus rapide     : Dijkstra)
+
+Centrale;Université;4
+Centrale;Marché;3
+Centrale;Port;12
+Université;Hôpital;6
+Hôpital;Technopole;7
+Technopole;Aéroport;4
+Port;Aéroport;10
+Port;Musée;3
+Musée;Zoo;4
+Zoo;Observatoire;9
+Marché;Stade;5
+Marché;Théâtre;2
+Théâtre;Cathédrale;3
+Cathédrale;Parc;4
+Parc;Lac;5
+Stade;Lac;2
+Lac;Observatoire;6
